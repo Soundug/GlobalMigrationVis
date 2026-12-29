@@ -45,7 +45,7 @@ It explores international migration using a 3D globe, choropleth maps, and Sanke
 ## 🖥️ Run Locally
 
 ```bash
-git clone https://github.com/your-username/global-migration-vis.git
-cd global-migration-vis
+git clone https://github.com/Soundug/GlobalMigrationVis.git
+cd GlobalMigrationVis
 pip install -r requirements.txt
-streamlit run main_migration_vis.py
+streamlit run src/app.py

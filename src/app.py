@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pandas as pd
 import geopandas as gpd
 import streamlit as st
@@ -5,10 +7,12 @@ import pydeck as pdk
 import plotly.express as px
 import plotly.graph_objects as go
 
+DATA_DIR = Path(__file__).resolve().parent.parent / "static" / "data"
+
 # --- LOAD & CLEAN DATA ---
 @st.cache_data
 def load_migration_data():
-    migration_csv = r'C:\PROJECTS\Global Migration Vis\static\data\migrant-stock-total.csv'
+    migration_csv = DATA_DIR / "migrant-stock-total.csv"
     df = pd.read_csv(migration_csv)
     df_wide = df.pivot(index="Entity", columns="Year", values="Total number of international immigrants")
     df_wide = df_wide.dropna(thresh=5)
@@ -36,7 +40,7 @@ def load_migration_data():
 
 @st.cache_data
 def load_geometries():
-    shapefile_path = r'C:\PROJECTS\Global Migration Vis\static\data\ne_110m_admin_0_countries\ne_110m_admin_0_countries.shp'
+    shapefile_path = DATA_DIR / "ne_110m_admin_0_countries" / "ne_110m_admin_0_countries.shp"
     world = gpd.read_file(shapefile_path)
     world = world.rename(columns={'ADMIN': 'Entity'})
     return world
